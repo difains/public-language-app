@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="공공언어 바로 쓰기 학습 도우미 - 어려운 행정용어를 쉬운 말로 바꿔 배우세요">
+    <title>공공언어 바로 쓰기 학습 도우미</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <h1>공공언어 바로 쓰기</h1>
+                </div>
+                <p class="tagline">쉽고 바른 공공언어 사용을 위한 학습 도우미</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="learn">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">학습하기</span>
+            </button>
+            <button class="nav-btn" data-tab="document">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">공문서 작성</span>
+            </button>
+            <button class="nav-btn" data-tab="search">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-text">단어 검색</span>
+            </button>
+            <button class="nav-btn" data-tab="quiz">
+                <span class="nav-icon">✏️</span>
+                <span class="nav-text">퀴즈</span>
+            </button>
+            <button class="nav-btn" data-tab="guide">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">가이드</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Learn Tab -->
+            <section id="learn" class="tab-content active">
+                <div class="section-header">
+                    <h2>공공언어 학습하기</h2>
+                    <p>카테고리를 선택하고 단어 목록에서 학습할 표현을 클릭하세요</p>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="admin">
+                        <span class="tab-icon">🏛️</span>
+                        <span>행정용어 순화</span>
+                        <span class="tab-count" id="admin-count">100+</span>
+                    </button>
+                    <button class="category-tab" data-category="japanese">
+                        <span class="tab-icon">🚫</span>
+                        <span>일본어투 표현</span>
+                        <span class="tab-count" id="japanese-count">50+</span>
+                    </button>
+                    <button class="category-tab" data-category="foreign">
+                        <span class="tab-icon">🌐</span>
+                        <span>외래어/외국어</span>
+                        <span class="tab-count" id="foreign-count">80+</span>
+                    </button>
+                </div>
+
+                <!-- Word List Container -->
+                <div class="learning-container">
+                    <!-- Word List (Left Panel) -->
+                    <div class="word-list-panel">
+                        <div class="list-header">
+                            <input type="text" id="word-filter" class="word-filter" placeholder="표현 검색...">
+                        </div>
+                        <div class="word-list" id="word-list">
+                            <!-- Words will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Word Detail (Right Panel) -->
+                    <div class="word-detail-panel" id="word-detail">
+                        <div class="detail-placeholder">
+                            <span class="placeholder-icon">👈</span>
+                            <p>왼쪽 목록에서 학습할 표현을 선택하세요</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Document Tab (NEW) -->
+            <section id="document" class="tab-content">
+                <div class="section-header">
+                    <h2>공문서 작성 실제</h2>
+                    <p>실제 기안문 예시를 통해 올바른 공문서 작성법을 배워보세요</p>
+                </div>
+
+                <!-- Document Examples -->
+                <div class="document-container">
+                    <!-- Document Selector -->
+                    <div class="document-selector">
+                        <button class="doc-tab active" data-doc="gian">📝 기안문</button>
+                        <button class="doc-tab" data-doc="bodo">📰 보도자료</button>
+                        <button class="doc-tab" data-doc="bogoseo">📊 보고서</button>
+                        <button class="doc-tab" data-doc="annae">📋 안내문</button>
+                    </div>
+
+
+                    <!-- Document Viewer -->
+                    <div class="document-viewer" id="document-viewer">
+                        <!-- 기안문 예시 -->
+                        <div class="doc-content active" id="doc-gian">
+                            <div class="doc-wrapper">
+                                <!-- Sample Document -->
+                                <div class="sample-document">
+                                    <div class="doc-header-badge">기안문</div>
+                                    <div class="doc-org">
+                                        <div class="org-logo">🏛️</div>
+                                        <div class="org-info">
+                                            <span class="org-slogan">사람이 있는 문화</span>
+                                            <h3>국 립 국 어 원</h3>
+                                        </div>
+                                    </div>
+                                    <table class="doc-meta-table">
+                                        <tr>
+                                            <th>수신자</th>
+                                            <td>수신자 참조</td>
+                                        </tr>
+                                        <tr>
+                                            <th>(경유)</th>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <th>제 목</th>
+                                            <td>○○시 취업 박람회 '<mark class="annotation" data-tooltip="기업 홍보관"
+                                                    data-type="spacing">기업 홍보관</mark>' 운영 참여 협조 요청</td>
+                                        </tr>
+                                    </table>
+                                    <div class="doc-body">
+                                        <ol class="doc-content-list">
+                                            <li>시정 발전에 협조해 주시는 <mark class="annotation"
+                                                    data-tooltip="'귀 사'는 한 단어이므로 붙여 씁니다." data-type="spacing">귀사</mark>가
+                                                무궁히 발전하기를 기원합니다.</li>
+                                            <li>○○시는 해마다 <mark class="annotation"
+                                                    data-tooltip="'취업 박람회'가 맞습니다. 법률명, 상호, 건물명 등은 도드라지게 할 때 작은따옴표를 씁니다."
+                                                    data-type="spelling">'취업 박람회'</mark> 개최 등을 통해 구인·구직자 간 만남의 장을 마련하고
+                                                취업 알선, <mark class="annotation"
+                                                    data-tooltip="'취업'은 구직자가 하고, '채용'은 기업이 하는 것입니다."
+                                                    data-type="term">구직자의 채용 기획</mark>, <mark class="annotation"
+                                                    data-tooltip="'일자리 기업의 홍보 기회' → '기업의 일자리 홍보 기회'로 어순을 고려하면 자연스럽습니다."
+                                                    data-type="expression">기업의 일자리 홍보 기회</mark>를 제공하고 있습니다.</li>
+                                            <li>특히 올해는 사람이 중심이 되어 일자리 창출과 경제 활성화를 시정 운영의 최우선 과제로 삼고 '청년이 모이는 도시, 함께
+                                                <mark class="annotation" data-tooltip="'커 가는 도시'로 띄어 씁니다."
+                                                    data-type="spacing">커 가는</mark> 도시' 조성에 속도를 올리고 있습니다. 이에 따라 지역의 우수한
+                                                청년 인재들의 외부 유출을 막고, 고용 <mark class="annotation"
+                                                    data-tooltip="외국어는 쉬운 우리말로 씁니다. '거버넌스' → '관리/협치/정책 등'"
+                                                    data-type="foreign">거버넌스</mark> 구축을 위해 취업 박람회 개최 시 "<mark
+                                                    class="annotation" data-tooltip="'지역의 5대 기업 홍보관'이 맞습니다."
+                                                    data-type="spelling">지역의 5대 기업 홍보관</mark>"을 시범적으로 운영하고자 합니다.
+                                            </li>
+                                            <li>'지역의 5대 기업 홍보관'에서는 기업이 직접 지역의 유망 직업을 소개할 예정입니다.</li>
+                                        </ol>
+                                        <div class="doc-event-info">
+                                            <p>- 지역의 5대 <mark class="annotation"
+                                                    data-tooltip="'기업과 함께하는' → 한 단어이므로 붙여 씁니다." data-type="spacing">기업과
+                                                    함께 하는</mark> 2019 취업 박람회 개최 -</p>
+                                            <ul>
+                                                <li>▶ 일시: 2019. 11. 6.(수) 13:00-17:00</li>
+                                                <li>▶ 장소: ○○호텔 별관 2층</li>
+                                                <li>▶ 주요 행사: <mark class="annotation"
+                                                        data-tooltip="외래어는 우리말로 바꿀 수 있으면 바꿉니다. '취업 컨설팅' → '취업 상담'"
+                                                        data-type="foreign">취업 상담</mark>, <mark class="annotation"
+                                                        data-tooltip="'채용 면접' → '모의 채용 면접/채용 면접 상담'. 실제 면접을 보는 것으로 오해할 수 있습니다."
+                                                        data-type="term">채용 면접</mark>, 취업 지원 기관 및 일자리 관련 기관 홍보 등</li>
+                                            </ul>
+                                        </div>
+                                        <ol class="doc-content-list" start="5">
+                                            <li>이에 따라 ○○시는 <mark class="annotation"
+                                                    data-tooltip="중복되는 내용은 삭제하고 간결하게 씁니다." data-type="expression">귀사에 취업
+                                                    박람회 행사 당일 지역의 유망 직업을 소개하는 기업의 직업 홍보관 운영에 참가하여 주시기 바랍니다</mark>. 지역 인재
+                                                유출 방지와 <mark class="annotation" data-tooltip="'향토기업으로서' → '향토 기업으로서'"
+                                                    data-type="spacing">향토 기업으로서</mark> 지역 발전에 의미를 더하는 계기가 될 것입니다. 참가를
+                                                원하시면 <mark class="annotation"
+                                                    data-tooltip="'10. 25.(금)까지' → '까지'는 조사이므로 앞말과 붙여 씁니다."
+                                                    data-type="spacing">10. 25.(금)까지</mark> 다음 신청서를 작성하여 회신해 주시기 바랍니다.
+                                            </li>
+                                        </ol>
+                                        <table class="doc-inner-table">
+                                            <tr>
+                                                <th><mark class="annotation" data-tooltip="외래어 '부스'는 '홍보관'으로 순화합니다."
+                                                        data-type="foreign">홍보관</mark> 이름</th>
+                                                <th><mark class="annotation" data-tooltip="'부스 신청'→ 외래어를 우리말로"
+                                                        data-type="foreign">홍보관 신청</mark> 갯수</th>
+                                                <th>세부 내용</th>
+                                                <th>비고</th>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </table>
+                                        <p class="doc-note">* 홍보관당 테이블 1개, 의자 2개는 기본으로 제공함. 끝.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Annotation Legend -->
+                                <div class="annotation-legend">
+                                    <h4>📌 주요 수정 사항</h4>
+                                    <div class="legend-grid">
+                                        <div class="legend-item">
+                                            <span class="legend-badge spelling">맞춤법</span>
+                                            <span>띄어쓰기, 작은따옴표 사용 등</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-badge term">용어</span>
+                                            <span>행정용어 순화, 정확한 표현</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-badge foreign">외래어</span>
+                                            <span>외국어를 쉬운 우리말로</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <span class="legend-badge expression">표현</span>
+                                            <span>자연스러운 문장 구조</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 기안문 구조 가이드 -->
+                                <div class="annotation-legend">
+                                    <h4>📋 기안문 구조</h4>
+                                    <div class="guide-grid">
+                                        <div class="guide-card">
+                                            <h5>📌 두문 (Header)</h5>
+                                            <ul class="tip-list">
+                                                <li>기관의 로고, 상징, 홍보 문구</li>
+                                                <li>행정기관의 이미지를 나타내는 정보</li>
+                                            </ul>
+                                        </div>
+                                        <div class="guide-card">
+                                            <h5>📝 본문 (Main Body)</h5>
+                                            <ul class="tip-list">
+                                                <li><strong>수신자</strong>: 문서를 받는 사람</li>
+                                                <li><strong>제목</strong>: 핵심 내용을 함축</li>
+                                                <li><strong>내용</strong>: 구체적인 사항 기술</li>
+                                                <li><strong>붙임</strong>: 첨부 문서 목록</li>
+                                            </ul>
+                                        </div>
+                                        <div class="guide-card">
+                                            <h5>✅ 결문 (Concluding)</h5>
+                                            <ul class="tip-list">
+                                                <li>발신 기관명, 직위, 성명</li>
+                                                <li>결재권자 정보</li>
+                                                <li>생산 등록 번호</li>
+                                                <li>시행·접수 일자</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Correction Details -->
+                            <div class="correction-panels">
+                                <div class="correction-panel">
+                                    <h4>✍️ 띄어쓰기</h4>
+                                    <ul class="correction-list">
+                                        <li><span class="wrong">귀 사</span> → <span class="right">귀사</span>
+                                            <p>'귀사, 귀교, 귀댁' 등은 한 단어이므로 붙여 씁니다.</p>
+                                        </li>
+                                        <li><span class="wrong">기업과 함께 하는</span> → <span class="right">기업과 함께하는</span>
+                                            <p>'어떤 뜻이나 행동 등을 서로 같이 하다'는 뜻으로 쓰는 '함께하다'는 한 단어이므로 붙여 씁니다.</p>
+                                        </li>
+                                        <li><span class="wrong">10. 25.(금) 까지</span> → <span class="right">10.
+                                                25.(금)까지</span>
+                                            <p>'까지'는 조사이므로 앞말과 붙여 씁니다.</p>
+                                        </li>
+                                        <li><span class="wrong">갯수</span> → <span class="right">개수</span>
+                                            <p>'도구, 수단'을 나타낼 때는 '로써'를 쓰고, '자격'을 나타낼 때는 '로서'를 씁니다.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="correction-panel">
+                                    <h4>📝 낱말</h4>
+                                    <ul class="correction-list">
+                                        <li><span class="wrong">거버넌스</span> → <span class="right">관리/협치/정책 등</span>
+                                            <p>외국어는 쉴 수 있으면 우리말로 씁니다.</p>
+                                        </li>
+                                        <li><span class="wrong">취업 컨설팅</span> → <span class="right">취업 상담</span></li>
+                                        <li><span class="wrong">부스</span> → <span class="right">홍보관</span></li>
+                                        <li><span class="wrong">채용 면접</span> → <span class="right">모의 채용 면접/채용 면접
+                                                상담</span>
+                                            <p>행사장에서 채용 면접함을 보는 것으로 오해할 수 있으므로, 실제 행사 내용에 맞는 적절한 표현으로 바꾸어 줍니다.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="correction-panel">
+                                    <h4>💬 표현</h4>
+                                    <ul class="correction-list">
+                                        <li><span class="wrong">취업 박람회 개최 등을 통해</span> → <span class="right">취업 박람회를
+                                                개최하여</span>
+                                            <p>'취업 박람회'밖고 다른 행사가 없다면 굳이 '등'을 쓸 필요가 없습니다. '~을 통해'도 자연스러운 표현으로 바꾸어 줍니다.
+                                            </p>
+                                        </li>
+                                        <li><span class="wrong">구직자의 채용 기획</span> → <span class="right">구직자의 취업 기획/기업의
+                                                채용 기획</span>
+                                            <p>'취업'은 구직자가 하고, '채용'은 기업이 하는 것입니다.</p>
+                                        </li>
+                                        <li><span class="wrong">일자리 기업의 홍보 기회</span> → <span class="right">기업의 일자리 홍보
+                                                기회</span>
+                                            <p>수식 관계를 고려하여 어순을 자연스럽게 배열합니다.</p>
+                                        </li>
+                                        <li><span class="wrong">귀사에 취업 박람회 행사 당일 지역의 유망 직업을 소개하는 기업의 직업 홍보관 운영에 참가하여 주시기
+                                                바랍니다</span> → <span class="right">이에 따라 ○○시는 귀사에 직업 홍보관 운영에 협조해 주실 것을
+                                                요청합니다.</span>
+                                            <p>중복되는 내용은 삭제하고 간결하게 씁니다. 또한 주어와 서술어의 호응을 고려합니다.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- 기안문 상세 작성 요령 -->
+                            <div class="detailed-guide">
+                                <h3 class="guide-section-title">📖 기안문 작성 요령 (PDF 9~30페이지)</h3>
+
+                                <!-- 항목 표시 방법 -->
+                                <div class="guide-block">
+                                    <h4>📌 항목 표시 방법</h4>
+                                    <div class="guide-content">
+                                        <p>내용을 여러 항목으로 나누어 표시할 때는 체계적인 번호를 부여합니다.</p>
+                                        <table class="guide-table">
+                                            <tr>
+                                                <th>순서</th>
+                                                <th>항목 기호</th>
+                                                <th>예시</th>
+                                            </tr>
+                                            <tr>
+                                                <td>1단계</td>
+                                                <td>1. 2. 3. 4.</td>
+                                                <td>1. 추진 배경</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2단계</td>
+                                                <td>가. 나. 다. 라.</td>
+                                                <td>가. 필요성</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3단계</td>
+                                                <td>1) 2) 3) 4)</td>
+                                                <td>1) 법적 근거</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4단계</td>
+                                                <td>가) 나) 다) 라)</td>
+                                                <td>가) 제1조</td>
+                                            </tr>
+                                            <tr>
+                                                <td>5단계</td>
+                                                <td>(1) (2) (3) (4)</td>
+                                                <td>(1) 세부 내용</td>
+                                            </tr>
+                                            <tr>
+                                                <td>6단계</td>
+                                                <td>(가) (나) (다) (라)</td>
+                                                <td>(가) 항목</td>
+                                            </tr>
+                                            <tr>
+                                                <td>7단계</td>
+                                                <td>① ② ③ ④</td>
+                                                <td>① 조건</td>
+                                            </tr>
+                                            <tr>
+                                                <td>8단계</td>
+                                                <td>㉮ ㉯ ㉰ ㉱</td>
+                                                <td>㉮ 비고</td>
+                                            </tr>
+                                        </table>
+                                        <div class="guide-tips">
+                                            <p><strong>※ 원칙:</strong></p>
+                                            <ul>
+                                                <li>항목이 하나인 경우 항목 기호를 부여하지 않음</li>
+                                                <li>첫째 항목은 제목 첫 글자와 같은 위치에서 시작</li>
+                                                <li>둘째 항목부터 상위 항목에서 오른쪽으로 2칸씩 이동</li>
+                                                <li>항목 기호와 내용 사이는 한 칸 띄움</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 제목 작성법 -->
+                                <div class="guide-block">
+                                    <h4>📝 제목 작성법</h4>
+                                    <div class="guide-content">
+                                        <div class="guide-grid">
+                                            <div class="guide-card">
+                                                <h5>✅ 올바른 제목</h5>
+                                                <ul class="tip-list">
+                                                    <li>내용을 포괄하며 간단명확하게</li>
+                                                    <li>가급적 한 줄로 작성</li>
+                                                    <li>핵심 키워드 포함</li>
+                                                    <li>끝맺음: ~보고, ~안내, ~계획, ~제출</li>
+                                                </ul>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>❌ 피해야 할 제목</h5>
+                                                <ul class="tip-list">
+                                                    <li>너무 길거나 모호한 표현</li>
+                                                    <li>불필요한 수식어</li>
+                                                    <li>외래어/전문용어 남용</li>
+                                                    <li>과장된 표현</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 본문 작성 원칙 -->
+                                <div class="guide-block">
+                                    <h4>💬 본문 작성 원칙</h4>
+                                    <div class="guide-content">
+                                        <div class="principle-list">
+                                            <div class="principle-item">
+                                                <span class="principle-num">1</span>
+                                                <div>
+                                                    <strong>육하원칙에 따라 정확하게</strong>
+                                                    <p>누가, 언제, 어디서, 무엇을, 어떻게, 왜를 명확히</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">2</span>
+                                                <div>
+                                                    <strong>쉽고 알기 쉽게</strong>
+                                                    <p>전문용어, 어려운 한자어, 비속어 피하기</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">3</span>
+                                                <div>
+                                                    <strong>간결하게 필요한 내용만</strong>
+                                                    <p>불필요한 수식어, 중복 표현 삭제</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">4</span>
+                                                <div>
+                                                    <strong>주어와 서술어 호응</strong>
+                                                    <p>문장 구조가 자연스럽게 연결되도록</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 첨부물 표시 -->
+                                <div class="guide-block">
+                                    <h4>📎 첨부물 표시 방법</h4>
+                                    <div class="guide-content">
+                                        <div class="example-box">
+                                            <p><strong>첨부물이 없는 경우:</strong></p>
+                                            <p class="example-text">본문 마지막 글자에서 한 글자 띄우고 <strong>"끝."</strong> 표시</p>
+                                        </div>
+                                        <div class="example-box">
+                                            <p><strong>첨부물이 있는 경우:</strong></p>
+                                            <p class="example-text">붙임 1. 사업계획서 1부.<br>
+                                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. 참석자 명단 1부. 끝.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 보도자료 예시 -->
+                        <div class="doc-content" id="doc-bodo">
+                            <div class="doc-wrapper">
+                                <div class="sample-document bodo-doc">
+                                    <div class="doc-header-badge">보도자료</div>
+                                    <div class="bodo-header">
+                                        <h3>보 도 자 료</h3>
+                                        <p class="bodo-date">2024. 1. 15.(월)</p>
+                                    </div>
+                                    <div class="bodo-title">
+                                        <h2>○○시, 청년 일자리 창출을 위한 <mark class="annotation" data-tooltip="'MOU' → '업무 협약'"
+                                                data-type="foreign">업무 협약</mark> 체결</h2>
+                                        <p class="bodo-subtitle">- 지역 5대 기업과 청년 고용 확대 협력 -</p>
+                                    </div>
+                                    <div class="bodo-body">
+                                        <p>○○시(시장 홍길동)는 1월 15일 ○○호텔에서 지역 5대 기업과 '청년 일자리 창출을 위한 <mark class="annotation"
+                                                data-tooltip="외래어를 우리말로 바꿉니다." data-type="foreign">업무 협약</mark>'을 체결했다.
+                                        </p>
+                                        <p>이번 협약은 지역 청년의 <mark class="annotation" data-tooltip="'일자리 미스매치' → '일자리 불일치'"
+                                                data-type="foreign">일자리 불일치</mark> 문제를 해소하고, 청년 인재의 <mark
+                                                class="annotation" data-tooltip="'유출' → 일반적으로 사용 가능"
+                                                data-type="term">유출</mark>을 방지하기 위해 마련됐다.</p>
+                                        <p>협약의 주요 내용은 ▲청년 <mark class="annotation" data-tooltip="'인턴십' → '현장 실습'"
+                                                data-type="foreign">현장 실습</mark> 확대 ▲<mark class="annotation"
+                                                data-tooltip="'채용 연계형' 사용 가능" data-type="term">채용 연계형</mark> 교육 프로그램 운영
+                                            ▲지역 대학과의 <mark class="annotation" data-tooltip="'산학 협력' 사용 가능"
+                                                data-type="term">산학 협력</mark> 강화 등이다.</p>
+                                        <p>홍길동 시장은 "이번 협약을 <mark class="annotation" data-tooltip="'계기' 사용 권장"
+                                                data-type="term">계기</mark>로 청년들이 지역에서 <mark class="annotation"
+                                                data-tooltip="'양질의' → '좋은, 질 좋은'" data-type="expression">좋은</mark> 일자리를
+                                            찾을 수 있도록 <mark class="annotation" data-tooltip="'적극' → '힘써'"
+                                                data-type="admin">힘써</mark> 지원하겠다"고 밝혔다.</p>
+                                    </div>
+                                </div>
+
+                                <div class="annotation-legend">
+                                    <h4>📌 보도자료 작성 원칙</h4>
+                                    <div class="guide-grid">
+                                        <div class="guide-card">
+                                            <h5>📰 구조 (역피라미드)</h5>
+                                            <ul class="tip-list">
+                                                <li><strong>제목</strong>: 핵심 내용을 한 줄로</li>
+                                                <li><strong>리드문</strong>: 육하원칙에 따라 요약</li>
+                                                <li><strong>본문</strong>: 중요도 순서로 상세 설명</li>
+                                            </ul>
+                                        </div>
+                                        <div class="guide-card">
+                                            <h5>✍️ 육하원칙 (5W1H)</h5>
+                                            <ul class="tip-list">
+                                                <li><strong>누가(Who)</strong>: ○○시(시장 홍길동)</li>
+                                                <li><strong>언제(When)</strong>: 1월 15일</li>
+                                                <li><strong>어디서(Where)</strong>: ○○호텔에서</li>
+                                                <li><strong>무엇을(What)</strong>: 업무 협약 체결</li>
+                                                <li><strong>왜(Why)</strong>: 청년 일자리 창출</li>
+                                                <li><strong>어떻게(How)</strong>: 현장 실습 확대 등</li>
+                                            </ul>
+                                        </div>
+                                        <div class="guide-card">
+                                            <h5>⚠️ 주의사항</h5>
+                                            <ul class="tip-list">
+                                                <li>MOU → 업무 협약</li>
+                                                <li>인턴십 → 현장 실습</li>
+                                                <li>미스매치 → 불일치</li>
+                                                <li>감탄문·의문문 사용 자제</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 보도자료 상세 작성 요령 -->
+                            <div class="detailed-guide">
+                                <h3 class="guide-section-title">📖 보도자료 작성 요령 (PDF 31~45페이지)</h3>
+
+                                <!-- 제목 작성 -->
+                                <div class="guide-block">
+                                    <h4>📝 제목 작성법</h4>
+                                    <div class="guide-content">
+                                        <p>제목은 전체 내용의 얼굴이자 첫인상으로, 기사화 여부를 결정하는 가장 중요한 요소입니다.</p>
+                                        <div class="guide-grid">
+                                            <div class="guide-card">
+                                                <h5>✅ 좋은 제목</h5>
+                                                <ul class="tip-list">
+                                                    <li>'누가 무엇을 했는가' 명확하게</li>
+                                                    <li>10~12단어 내외로 간결하게</li>
+                                                    <li>숫자, 트렌드 키워드 포함</li>
+                                                    <li>능동형으로 작성</li>
+                                                </ul>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>❌ 피해야 할 제목</h5>
+                                                <ul class="tip-list">
+                                                    <li>과장된 수식어 (최고의, 혁명적인)</li>
+                                                    <li>감탄문, 의문문</li>
+                                                    <li>추상적인 표현</li>
+                                                    <li>너무 긴 제목</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 부제 작성 -->
+                                <div class="guide-block">
+                                    <h4>📌 부제 작성법</h4>
+                                    <div class="guide-content">
+                                        <p>부제는 제목을 보충하여 추가 정보를 제공합니다.</p>
+                                        <ul class="guide-list">
+                                            <li>2줄을 넘지 않도록</li>
+                                            <li>제목에서 다루지 못한 정보 보충</li>
+                                            <li>필요시에만 추가</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- 리드문 작성 -->
+                                <div class="guide-block">
+                                    <h4>🎯 리드문 작성법</h4>
+                                    <div class="guide-content">
+                                        <p>리드문은 보도자료의 핵심을 압축 요약한 부분으로, 기자의 기사화 결정에 가장 중요합니다.</p>
+                                        <div class="principle-list">
+                                            <div class="principle-item">
+                                                <span class="principle-num">1</span>
+                                                <div>
+                                                    <strong>육하원칙 포함</strong>
+                                                    <p>2~3문장에 누가, 언제, 어디서, 무엇을, 왜 포함</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">2</span>
+                                                <div>
+                                                    <strong>자연스러운 문장</strong>
+                                                    <p>나열식이 아닌 읽기 쉬운 문장으로</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">3</span>
+                                                <div>
+                                                    <strong>가장 중요한 것 먼저</strong>
+                                                    <p>핵심을 끌어내 강조, 덜 중요한 건 본문으로</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 본문 작성 -->
+                                <div class="guide-block">
+                                    <h4>📄 본문 작성 원칙</h4>
+                                    <div class="guide-content">
+                                        <div class="guide-grid">
+                                            <div class="guide-card">
+                                                <h5>📊 역피라미드 구조</h5>
+                                                <p>가장 중요한 정보를 앞에, 뒤로 갈수록 덜 중요한 내용</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>📈 데이터 활용</h5>
+                                                <p>구체적인 수치와 인용문으로 신뢰성 강화</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>✍️ 간결한 문장</h5>
+                                                <p>한 문장에 한 주제, 두 줄 넘기지 않기</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 문장 표현 -->
+                                <div class="guide-block">
+                                    <h4>💬 문장 표현 주의사항</h4>
+                                    <div class="guide-content">
+                                        <table class="guide-table">
+                                            <tr>
+                                                <th>피해야 할 표현</th>
+                                                <th>권장 표현</th>
+                                            </tr>
+                                            <tr>
+                                                <td>어제, 오늘, 내일</td>
+                                                <td>구체적 날짜 (1월 15일)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>가장, 매우, 최고의</td>
+                                                <td>객관적 수치</td>
+                                            </tr>
+                                            <tr>
+                                                <td>MOU</td>
+                                                <td>업무 협약</td>
+                                            </tr>
+                                            <tr>
+                                                <td>인턴십</td>
+                                                <td>현장 실습</td>
+                                            </tr>
+                                            <tr>
+                                                <td>미스매치</td>
+                                                <td>불일치</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- 마무리 -->
+                                <div class="guide-block">
+                                    <h4>✅ 마무리 요소</h4>
+                                    <div class="guide-content">
+                                        <ul class="guide-list">
+                                            <li><strong>배경 및 전망:</strong> 이슈의 배경, 기대 효과</li>
+                                            <li><strong>관계자 멘트:</strong> 생명력 있는 내용</li>
+                                            <li><strong>연락처:</strong> 담당자명, 전화번호, 이메일</li>
+                                            <li><strong>첨부 자료:</strong> 사진, 참고 자료 등</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 보고서 예시 -->
+                        <div class="doc-content" id="doc-bogoseo">
+                            <div class="doc-wrapper">
+                                <div class="sample-document bogoseo-doc">
+                                    <div class="doc-header-badge">보고서</div>
+                                    <div class="bogoseo-header">
+                                        <h3>○○시 공공언어 사용 실태 점검 보고</h3>
+                                        <p class="bogoseo-info">2024. 1. 15. / 홍보담당관실</p>
+                                    </div>
+                                    <div class="bogoseo-body">
+                                        <div class="bogoseo-section">
+                                            <h4>1. <mark class="annotation" data-tooltip="'검토 배경'보다 '추진 배경'이 더 명확합니다."
+                                                    data-type="term">추진 배경</mark></h4>
+                                            <ul>
+                                                <li>국민 누구나 쉽게 이해할 수 있는 공공언어 사용 필요</li>
+                                                <li>「국어기본법」에 따른 공공언어 <mark class="annotation" data-tooltip="'바른' 사용 가능"
+                                                        data-type="term">바른</mark> 사용 점검 의무</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bogoseo-section">
+                                            <h4>2. 점검 개요</h4>
+                                            <ul>
+                                                <li>점검 대상: 2024년 <mark class="annotation"
+                                                        data-tooltip="'상반기' 또는 '상/하반기'" data-type="term">상반기</mark> 발간
+                                                    홍보물 30건</li>
+                                                <li>점검 기간: 2024. 1. 2. ~ 1. 12.</li>
+                                                <li>점검 항목: 외래어·외국어, 어려운 한자어, 일본어투 표현 등</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bogoseo-section">
+                                            <h4>3. 점검 결과</h4>
+                                            <p><mark class="annotation" data-tooltip="구체적인 수치를 제시하면 더 명확합니다."
+                                                    data-type="expression">총 85건의 개선 필요 표현 발견</mark></p>
+                                            <table class="bogoseo-table">
+                                                <tr>
+                                                    <th>유형</th>
+                                                    <th>건수</th>
+                                                    <th>비율</th>
+                                                </tr>
+                                                <tr>
+                                                    <td>외래어·외국어</td>
+                                                    <td>32건</td>
+                                                    <td>37.6%</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>어려운 한자어</td>
+                                                    <td>28건</td>
+                                                    <td>32.9%</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>일본어투 표현</td>
+                                                    <td>15건</td>
+                                                    <td>17.6%</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>기타</td>
+                                                    <td>10건</td>
+                                                    <td>11.9%</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        <div class="bogoseo-section">
+                                            <h4>4. <mark class="annotation" data-tooltip="'향후 계획'이 '금후 계획'보다 자연스럽습니다."
+                                                    data-type="expression">향후 계획</mark></h4>
+                                            <ul>
+                                                <li>분기별 공공언어 점검 정례화</li>
+                                                <li>담당자 대상 공공언어 교육 <mark class="annotation"
+                                                        data-tooltip="'실시' → '하다'로 순화" data-type="admin">실시</mark></li>
+                                                <li>국립국어원 <mark class="annotation"
+                                                        data-tooltip="외래어는 우리말로 바꿀 수 있으면 바꿉니다."
+                                                        data-type="foreign">협업</mark> 강화</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="annotation-legend">
+                                    <h4>📌 보고서 작성 원칙</h4>
+                                    <div class="guide-grid">
+                                        <div class="guide-card">
+                                            <h5>📋 구성</h5>
+                                            <ul class="tip-list">
+                                                <li><strong>두문</strong>: 기관 표시, 보고서 유형</li>
+                                                <li><strong>본문</strong>: 배경/목적, 추진 내용, 결과</li>
+                                                <li><strong>결문</strong>: 향후 계획, 건의 사항</li>
+                                            </ul>
+                                        </div>
+                                        <div class="guide-card">
+                                            <h5>✍️ 작성 요령</h5>
+                                            <ul class="tip-list">
+                                                <li>결론을 먼저 제시</li>
+                                                <li>한 문장에 하나의 내용만</li>
+                                                <li>표와 도표 적극 활용</li>
+                                                <li>불필요한 수식어 생략</li>
+                                            </ul>
+                                        </div>
+                                        <div class="guide-card">
+                                            <h5>⚠️ 주의사항</h5>
+                                            <ul class="tip-list">
+                                                <li>주어와 서술어 호응 확인</li>
+                                                <li>외래어 남용 자제</li>
+                                                <li>사실 위주 객관적 기술</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 보고서 상세 작성 요령 -->
+                            <div class="detailed-guide">
+                                <h3 class="guide-section-title">📖 보고서 작성 요령 (PDF 46~51페이지)</h3>
+
+                                <!-- 보고서 기본 구조 -->
+                                <div class="guide-block">
+                                    <h4>📋 보고서 기본 구조</h4>
+                                    <div class="guide-content">
+                                        <div class="principle-list">
+                                            <div class="principle-item">
+                                                <span class="principle-num">1</span>
+                                                <div>
+                                                    <strong>두문 (Header)</strong>
+                                                    <p>기관명, 보고서 제목, 작성 일자, 담당 부서</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">2</span>
+                                                <div>
+                                                    <strong>본문 (Body)</strong>
+                                                    <p>추진 배경, 내용, 결과, 분석</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">3</span>
+                                                <div>
+                                                    <strong>결문 (Conclusion)</strong>
+                                                    <p>향후 계획, 건의 사항, 기대 효과</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 작성 원칙 -->
+                                <div class="guide-block">
+                                    <h4>✍️ 작성 원칙</h4>
+                                    <div class="guide-content">
+                                        <div class="guide-grid">
+                                            <div class="guide-card">
+                                                <h5>📊 결론 먼저</h5>
+                                                <p>핵심 결론을 먼저 제시하고 이유를 설명</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>📈 표·도표 활용</h5>
+                                                <p>복잡한 데이터는 표와 도표로 시각화</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>✍️ 간결한 문장</h5>
+                                                <p>한 문장에 하나의 내용만 담기</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>📝 객관적 기술</h5>
+                                                <p>사실 기반, 과장 없이 작성</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 순화 예시 -->
+                                <div class="guide-block">
+                                    <h4>🌐 자주 사용되는 표현 순화</h4>
+                                    <div class="guide-content">
+                                        <table class="guide-table">
+                                            <tr>
+                                                <th>순화 전</th>
+                                                <th>순화 후</th>
+                                            </tr>
+                                            <tr>
+                                                <td>검토하다</td>
+                                                <td>살피다</td>
+                                            </tr>
+                                            <tr>
+                                                <td>실시하다</td>
+                                                <td>하다</td>
+                                            </tr>
+                                            <tr>
+                                                <td>향후</td>
+                                                <td>앞으로</td>
+                                            </tr>
+                                            <tr>
+                                                <td>금후</td>
+                                                <td>이후/앞으로</td>
+                                            </tr>
+                                            <tr>
+                                                <td>모니터링</td>
+                                                <td>점검</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 안내문 예시 -->
+                        <div class="doc-content" id="doc-annae">
+                            <div class="doc-wrapper">
+                                <div class="sample-document annae-doc">
+                                    <div class="doc-header-badge">안내문</div>
+                                    <div class="annae-header">
+                                        <h3>📢 2024년 청년 취업 지원 사업 안내</h3>
+                                    </div>
+                                    <div class="annae-body">
+                                        <div class="annae-section">
+                                            <h4>🎯 <mark class="annotation" data-tooltip="'지원 대상' 간결하게 표현"
+                                                    data-type="expression">지원 대상</mark></h4>
+                                            <ul>
+                                                <li>만 18세 ~ 34세 <mark class="annotation" data-tooltip="'미취업 청년' 사용"
+                                                        data-type="term">미취업 청년</mark></li>
+                                                <li>○○시 <mark class="annotation" data-tooltip="'거주자' → '사는 분'"
+                                                        data-type="expression">거주자</mark></li>
+                                            </ul>
+                                        </div>
+                                        <div class="annae-section">
+                                            <h4>📋 지원 내용</h4>
+                                            <ul>
+                                                <li><mark class="annotation" data-tooltip="'취업 컨설팅' → '취업 상담'"
+                                                        data-type="foreign">취업 상담</mark>: 전문 상담사의 1:1 맞춤 상담</li>
+                                                <li><mark class="annotation" data-tooltip="'역량 강화 교육' 사용 가능"
+                                                        data-type="term">역량 강화 교육</mark>: 직무 교육, 자격증 취득 지원</li>
+                                                <li><mark class="annotation" data-tooltip="'채용 연계' 사용"
+                                                        data-type="term">채용 연계</mark>: 지역 기업과의 취업 연결</li>
+                                            </ul>
+                                        </div>
+                                        <div class="annae-section">
+                                            <h4>📅 <mark class="annotation" data-tooltip="'신청 기간'으로 명확하게"
+                                                    data-type="expression">신청 기간</mark></h4>
+                                            <p>2024. 1. 15.(월) ~ 2. 15.(목)</p>
+                                        </div>
+                                        <div class="annae-section">
+                                            <h4>📞 문의</h4>
+                                            <p>○○시 일자리 정책과 ☎ 000-0000-0000</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="annotation-legend">
+                                    <h4>📌 안내문 작성 요령</h4>
+                                    <ul class="tip-list">
+                                        <li>누가 읽어도 이해하기 쉽게 작성</li>
+                                        <li>필수 정보(대상, 기간, 방법, 문의처)를 빠짐없이 기재</li>
+                                        <li>불필요한 미사여구는 생략</li>
+                                        <li>높임법을 일관되게 사용</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- 안내문 상세 작성 요령 -->
+                            <div class="detailed-guide">
+                                <h3 class="guide-section-title">📖 안내문 작성 요령 (PDF 52~59페이지)</h3>
+
+                                <!-- 필수 요소 -->
+                                <div class="guide-block">
+                                    <h4>📋 필수 포함 요소</h4>
+                                    <div class="guide-content">
+                                        <div class="guide-grid">
+                                            <div class="guide-card">
+                                                <h5>🎯 대상</h5>
+                                                <p>누구를 위한 안내인지 명확히</p>
+                                                <p class="example-text">예: 만 18~34세 미취업 청년</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>📅 기간</h5>
+                                                <p>신청 기간, 사업 기간 명시</p>
+                                                <p class="example-text">예: 2024. 1. 15. ~ 2. 15.</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>📝 방법</h5>
+                                                <p>신청 방법, 절차 안내</p>
+                                                <p class="example-text">예: 온라인 접수, 방문 신청</p>
+                                            </div>
+                                            <div class="guide-card">
+                                                <h5>📞 문의처</h5>
+                                                <p>담당 부서, 연락처 기재</p>
+                                                <p class="example-text">예: 일자리정책과 ☎ 000-0000</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 작성 원칙 -->
+                                <div class="guide-block">
+                                    <h4>✍️ 작성 원칙</h4>
+                                    <div class="guide-content">
+                                        <div class="principle-list">
+                                            <div class="principle-item">
+                                                <span class="principle-num">1</span>
+                                                <div>
+                                                    <strong>쉬운 말로</strong>
+                                                    <p>국민 누구나 이해할 수 있는 표현</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">2</span>
+                                                <div>
+                                                    <strong>간결하게</strong>
+                                                    <p>핵심 정보만 담아 간결하게</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">3</span>
+                                                <div>
+                                                    <strong>정확하게</strong>
+                                                    <p>날짜, 장소, 연락처 오류 없이</p>
+                                                </div>
+                                            </div>
+                                            <div class="principle-item">
+                                                <span class="principle-num">4</span>
+                                                <div>
+                                                    <strong>일관되게</strong>
+                                                    <p>높임법, 용어 통일</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 외래어 순화 -->
+                                <div class="guide-block">
+                                    <h4>🌐 외래어 순화 예시</h4>
+                                    <div class="guide-content">
+                                        <table class="guide-table">
+                                            <tr>
+                                                <th>외래어</th>
+                                                <th>순화어</th>
+                                            </tr>
+                                            <tr>
+                                                <td>컨설팅</td>
+                                                <td>상담</td>
+                                            </tr>
+                                            <tr>
+                                                <td>인턴십</td>
+                                                <td>현장 실습</td>
+                                            </tr>
+                                            <tr>
+                                                <td>스케줄</td>
+                                                <td>일정</td>
+                                            </tr>
+                                            <tr>
+                                                <td>가이드라인</td>
+                                                <td>지침</td>
+                                            </tr>
+                                            <tr>
+                                                <td>피드백</td>
+                                                <td>의견/반응</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Tab -->
+            <section id="search" class="tab-content">
+                <div class="section-header">
+                    <h2>단어 검색</h2>
+                    <p>어려운 표현을 검색하고 올바른 순화어를 찾아보세요</p>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="검색어를 입력하세요 (예: 가용, 검토, 당해)">
+                        <button class="search-btn" id="search-btn">
+                            <span>🔍</span>
+                        </button>
+                    </div>
+                    <div class="search-hints">
+                        <span>자주 검색하는 표현:</span>
+                        <button class="hint-tag" data-search="가용">가용</button>
+                        <button class="hint-tag" data-search="담당자">담당자</button>
+                        <button class="hint-tag" data-search="검토">검토</button>
+                        <button class="hint-tag" data-search="시정">시정</button>
+                    </div>
+                </div>
+
+                <div id="search-results" class="search-results">
+                    <div class="initial-message">
+                        <span class="icon">💡</span>
+                        <p>검색어를 입력하면 해당 표현이 올바른지,<br>또는 어떻게 순화해야 하는지 알려드립니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Tab -->
+            <section id="quiz" class="tab-content">
+                <div class="section-header">
+                    <h2>공공언어 퀴즈</h2>
+                    <p>학습한 내용을 테스트해보세요</p>
+                </div>
+
+                <div id="quiz-start" class="quiz-start">
+                    <div class="quiz-options">
+                        <h3>퀴즈 유형 선택</h3>
+                        <div class="option-grid">
+                            <button class="quiz-option" data-type="choice">
+                                <span class="option-icon">📝</span>
+                                <span class="option-title">객관식</span>
+                                <span class="option-desc">4지 선다형 문제</span>
+                            </button>
+                            <button class="quiz-option" data-type="ox">
+                                <span class="option-icon">⭕</span>
+                                <span class="option-title">O/X 퀴즈</span>
+                                <span class="option-desc">맞다/틀리다 판단</span>
+                            </button>
+                            <button class="quiz-option" data-type="typing">
+                                <span class="option-icon">⌨️</span>
+                                <span class="option-title">직접 입력</span>
+                                <span class="option-desc">순화어 직접 작성</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="quiz-settings">
+                        <h3>문제 수</h3>
+                        <div class="count-selector">
+                            <button class="count-btn" data-count="5">5문제</button>
+                            <button class="count-btn active" data-count="10">10문제</button>
+                            <button class="count-btn" data-count="20">20문제</button>
+                        </div>
+                    </div>
+                    <button class="start-quiz-btn" id="start-quiz">
+                        <span>퀴즈 시작하기</span>
+                        <span class="arrow">→</span>
+                    </button>
+                </div>
+
+                <div id="quiz-area" class="quiz-area hidden">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="quiz-progress-bar"></div>
+                        </div>
+                        <span class="progress-text"><span id="quiz-current">1</span> / <span
+                                id="quiz-total">10</span></span>
+                    </div>
+
+                    <div class="quiz-question-box" id="quiz-question-box">
+                        <!-- Question content will be dynamically inserted -->
+                    </div>
+
+                    <div class="quiz-feedback hidden" id="quiz-feedback">
+                        <div class="feedback-content">
+                            <span class="feedback-icon"></span>
+                            <p class="feedback-text"></p>
+                        </div>
+                    </div>
+
+                    <button class="next-question-btn hidden" id="next-question">다음 문제 →</button>
+                </div>
+
+                <div id="quiz-result" class="quiz-result hidden">
+                    <div class="result-card">
+                        <div class="result-icon" id="result-icon">🎉</div>
+                        <h3 id="result-title">수고하셨습니다!</h3>
+                        <div class="score-display">
+                            <span class="score-number" id="score-number">8</span>
+                            <span class="score-divider">/</span>
+                            <span class="score-total" id="score-total">10</span>
+                        </div>
+                        <p class="result-message" id="result-message">훌륭합니다! 공공언어에 대한 이해도가 높습니다.</p>
+                        <div class="result-actions">
+                            <button class="retry-btn" id="retry-quiz">다시 풀기</button>
+                            <button class="review-btn" id="review-wrong">틀린 문제 복습</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guide Tab -->
+            <section id="guide" class="tab-content">
+                <div class="section-header">
+                    <h2>공공언어 작성 가이드</h2>
+                    <p>올바른 공문서 작성을 위한 핵심 가이드라인</p>
+                </div>
+
+                <div class="guide-container">
+                    <div class="guide-accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="acc-icon">📌</span>
+                                <span class="acc-title">공공언어란?</span>
+                                <span class="acc-arrow">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>공공언어</strong>는 공공기관이 국민을 대상으로 공공 업무를 수행하면서 사용하는 언어입니다.</p>
+                                <ul>
+                                    <li>공문서, 보도자료, 안내문, 홍보물 등에 사용</li>
+                                    <li>누구나 쉽게 이해할 수 있어야 함</li>
+                                    <li>정확하고 간결한 표현 필요</li>
+                                    <li>어문 규범을 준수해야 함</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="acc-icon">✅</span>
+                                <span class="acc-title">좋은 공공언어의 조건</span>
+                                <span class="acc-arrow">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="condition-list">
+                                    <div class="condition">
+                                        <h4>1. 쉬운 언어</h4>
+                                        <p>전문용어나 외래어 대신 쉬운 우리말 사용</p>
+                                    </div>
+                                    <div class="condition">
+                                        <h4>2. 정확한 언어</h4>
+                                        <p>정보를 정확하게 전달하는 표현 사용</p>
+                                    </div>
+                                    <div class="condition">
+                                        <h4>3. 공손한 언어</h4>
+                                        <p>국민을 존중하는 표현 사용</p>
+                                    </div>
+                                    <div class="condition">
+                                        <h4>4. 올바른 언어</h4>
+                                        <p>어문 규범을 준수한 표현 사용</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="acc-icon">⚠️</span>
+                                <span class="acc-title">피해야 할 표현</span>
+                                <span class="acc-arrow">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="avoid-list">
+                                    <div class="avoid-item">
+                                        <span class="bad">일본어투 표현</span>
+                                        <p>~에 있어서, ~로부터, ~하는 바 등</p>
+                                    </div>
+                                    <div class="avoid-item">
+                                        <span class="bad">불필요한 외래어</span>
+                                        <p>컨센서스(→합의), 가이드라인(→지침) 등</p>
+                                    </div>
+                                    <div class="avoid-item">
+                                        <span class="bad">어려운 한자어</span>
+                                        <p>가용(→쓸 수 있는), 부재(→없음) 등</p>
+                                    </div>
+                                    <div class="avoid-item">
+                                        <span class="bad">차별적 표현</span>
+                                        <p>성별, 지역, 장애 등에 대한 차별 표현</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="acc-icon">📝</span>
+                                <span class="acc-title">공문서 작성 요령</span>
+                                <span class="acc-arrow">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <ol class="writing-tips">
+                                    <li>
+                                        <strong>제목은 내용을 함축적으로</strong>
+                                        <p>문서의 핵심 내용이 드러나도록 작성</p>
+                                    </li>
+                                    <li>
+                                        <strong>한 문장에 하나의 내용만</strong>
+                                        <p>문장은 짧고 간결하게 작성</p>
+                                    </li>
+                                    <li>
+                                        <strong>능동태 문장 사용</strong>
+                                        <p>"~가 ~되었다" 보다 "~가 ~했다"</p>
+                                    </li>
+                                    <li>
+                                        <strong>구체적인 표현 사용</strong>
+                                        <p>"빠른 시일 내" 대신 "3일 이내" 등</p>
+                                    </li>
+                                    <li>
+                                        <strong>높임법 일관성 유지</strong>
+                                        <p>문서 전체에서 높임법 통일</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="acc-icon">🔗</span>
+                                <span class="acc-title">참고 자료 및 링크</span>
+                                <span class="acc-arrow">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="resource-links">
+                                    <a href="https://korean.go.kr" target="_blank" class="resource-link">
+                                        <span class="link-icon">🌐</span>
+                                        <div class="link-info">
+                                            <span class="link-title">국립국어원</span>
+                                            <span class="link-desc">표준국어대사전, 맞춤법 검사기 등</span>
+                                        </div>
+                                    </a>
+                                    <a href="https://www.plainkorean.kr" target="_blank" class="resource-link">
+                                        <span class="link-icon">📚</span>
+                                        <div class="link-info">
+                                            <span class="link-title">쉬운 우리말</span>
+                                            <span class="link-desc">공공언어 감수 지원 시스템</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>공공언어 바로 쓰기 학습 도우미 | 국립국어원 자료 기반</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

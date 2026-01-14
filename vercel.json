@@ -1,0 +1,10 @@
+{
+    "version": 2,
+    "name": "public-language-app",
+    "builds": [
+        {
+            "src": "**/*",
+            "use": "@vercel/static"
+        }
+    ]
+}
